@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break the Code! - Worksheet Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Break the Code!</h1>
+            <p>Generate secret message worksheets with math problems.</p>
+        </header>
+
+        <main>
+            <div class="form-group">
+                <label for="message">Secret Message:</label>
+                <textarea id="message" rows="4" placeholder="Enter the message to scramble (e.g., The treasure is in the garden)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy (Add, max 20)</option>
+                    <option value="easyish">Easy-ish (Add/Sub, max 40)</option>
+                    <option value="medium" selected>Medium (Add/Sub, max 100)</option>
+                    <option value="hard">Hard (Add/Sub/Mul/Div, max 100)</option>
+                    <option value="extra hard">Extra Hard (Add/Sub/Mul/Div, max 300)</option>
+                </select>
+            </div>
+
+            <button id="generateBtn">Generate PDF Worksheet</button>
+            
+            <div id="status"></div>
+        </main>
+
+        <footer>
+            <p></p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            const message = document.getElementById('message').value.trim();
+            const difficulty = document.getElementById('difficulty').value;
+
+            if (!message) {
+                alert("Please enter a message!");
+                return;
+            }
+
+            try {
+                generatePDF(message, difficulty);
+                document.getElementById('status').innerText = "PDF Generated! Check your downloads.";
+            } catch (e) {
+                console.error(e);
+                document.getElementById('status').innerText = "Error generating PDF. See console.";
+            }
+        });
+    </script>
+</body>
+</html>
